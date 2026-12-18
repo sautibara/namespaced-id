@@ -1,3 +1,5 @@
+<!-- cargo-rdme start -->
+
 # Namespaced Id
 
 [![crates.io](https://img.shields.io/crates/v/namespaced-id.svg)](https://crates.io/crates/namespaced-id)
@@ -7,30 +9,32 @@
 
 A crate that defines types that identify data in a human-readable way.
 
-The most common example is the [`NamespacedId`], which consists of a namespace and path
-separated by a colon (ex: `namespace:path`). This leads to an id that is somewhat resistant to
-collisions, but is still human-readable.
+The most common example is the [`NamespacedId`](https://docs.rs/namespaced-id/latest/namespaced_id/type.NamespacedId.html), which consists of a namespace and path
+separated by a colon (ex: `namespace:path`). This leads to an id that is somewhat resistant
+to collisions, but is still human-readable.
 
-All ids are based on a [`DelimitedId`], which is a generic id with a constant number of
-components separated by colons. It is a wrapper over a [`Box<str>`], ensuring that its interior
-is a valid id. Every id also has a corresponding wrapper over a [`str`], backed by a
-[`DelimitedIdRef`]. As both are wrappers over `Box<str>` and `str` respectively, they can be
+All ids are based on a [`DelimitedId`](https://docs.rs/namespaced-id/latest/namespaced_id/struct.DelimitedId.html), which is a generic id with a constant number of
+components separated by colons. It is a wrapper over a [`Box<str>`](https://doc.rust-lang.org/stable/alloc/boxed/struct.Box.html), ensuring that its
+interior is a valid id. Every id also has a corresponding wrapper over a [`str`](https://doc.rust-lang.org/stable/std/primitive.str.html), backed by a
+[`DelimitedIdRef`](https://docs.rs/namespaced-id/latest/namespaced_id/struct.DelimitedIdRef.html). As both are wrappers over `Box<str>` and `str` respectively, they can be
 losslessly converted between the two without having to allocate.
 
 There are three main id types:
-- [`IdComponent`] (ex: `component`)
-    - Used to ensure that the backing string is valid as a single component of a larger id
-      (no separators or invalid characters).
-- [`NamespacedId`] (ex: `namespace:path`)
-    - Used to identify different objects.
-- [`OperationId`] (ex: `namespace:path:operation`)
-    - Used to identify operations that refer to a specific identified object.
 
-Each main id type also has a corresponding macro to generate and validate a static reference at
-compile time.
-- `IdComponent` has [`ident_component!`]
-- `NamespacedId` has [`ident!`]
-- `OperationId` has [`op_ident!`]
+- [`IdComponent`](https://docs.rs/namespaced-id/latest/namespaced_id/type.IdComponent.html) (ex: `component`)
+- Used to ensure that the backing string is valid as a single component of a larger id
+  (no separators or invalid characters).
+- [`NamespacedId`](https://docs.rs/namespaced-id/latest/namespaced_id/type.NamespacedId.html) (ex: `namespace:path`)
+- Used to identify different objects.
+- [`OperationId`](https://docs.rs/namespaced-id/latest/namespaced_id/type.OperationId.html) (ex: `namespace:path:operation`)
+- Used to identify operations that refer to a specific identified object.
+
+Each main id type also has a corresponding macro to generate and validate a static reference
+at compile time.
+
+- `IdComponent` has [`ident_component!`](https://docs.rs/namespaced-id/latest/namespaced_id/macro.ident_component.html)
+- `NamespacedId` has [`ident!`](https://docs.rs/namespaced-id/latest/namespaced_id/macro.ident.html)
+- `OperationId` has [`op_ident!`](https://docs.rs/namespaced-id/latest/namespaced_id/macro.op_ident.html)
 
 ## Examples
 
@@ -59,3 +63,5 @@ The original idea for this library came from Minecraft's namespaced id, which is
 similar. The game uses it for everything, and I came to like it a lot as I used it, so I made
 this library to use it in my projects. Notice that it isn't a fully faithful reproduction,
 though, as this library allows `/` characters in the namespace.
+
+<!-- cargo-rdme end -->
